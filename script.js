@@ -1,5 +1,5 @@
 /* =====================================================
-   EXACTLY 5 PAGES
+   PAGE SYSTEM — EXACTLY 5 PAGES
 ===================================================== */
 
 const pages = [
@@ -10,13 +10,8 @@ const pages = [
     document.getElementById("page5")
 ];
 
-
 let currentPage = 0;
 
-
-/* =====================================================
-   PAGE SWITCH
-===================================================== */
 
 function showPage(number) {
 
@@ -29,11 +24,14 @@ function showPage(number) {
             index === number
         );
 
+        page.style.pointerEvents =
+            index === number
+                ? "auto"
+                : "none";
+
     });
 
-
     currentPage = number;
-
 }
 
 
@@ -42,34 +40,24 @@ function showPage(number) {
 ===================================================== */
 
 function wait(ms) {
-
     return new Promise(
-        resolve => setTimeout(
-            resolve,
-            ms
-        )
+        resolve => setTimeout(resolve, ms)
     );
-
 }
 
 
 /* =====================================================
-   INTRO CARD DELAY
+   INTRO CARD
 ===================================================== */
 
 const introCard =
-    document.querySelector(
-        ".intro-card"
-    );
-
+    document.querySelector(".intro-card");
 
 if (introCard) {
 
     setTimeout(() => {
 
-        introCard.classList.add(
-            "show"
-        );
+        introCard.classList.add("show");
 
     }, 1800);
 
@@ -80,8 +68,12 @@ if (introCard) {
    FALLING DECORATIONS
 ===================================================== */
 
-const decorationTypes = [
+const fallingContainer =
+    document.getElementById(
+        "fallingDecorations"
+    );
 
+const decorationTypes = [
     "✦",
     "✧",
     "◇",
@@ -92,32 +84,17 @@ const decorationTypes = [
     "✨",
     "🎈",
     "💖"
-
 ];
-
-
-const fallingContainer =
-    document.getElementById(
-        "fallingDecorations"
-    );
 
 
 function createFallingDecoration() {
 
-    if (!fallingContainer) {
-        return;
-    }
-
+    if (!fallingContainer) return;
 
     const item =
-        document.createElement(
-            "span"
-        );
+        document.createElement("span");
 
-
-    item.className =
-        "falling";
-
+    item.className = "falling";
 
     item.textContent =
         decorationTypes[
@@ -127,10 +104,8 @@ function createFallingDecoration() {
             )
         ];
 
-
     item.style.left =
         Math.random() * 100 + "%";
-
 
     item.style.fontSize =
         (
@@ -138,41 +113,21 @@ function createFallingDecoration() {
             Math.random() * 16
         ) + "px";
 
-
     item.style.animationDuration =
         (
             4 +
             Math.random() * 4
         ) + "s";
 
-
-    item.style.animationDelay =
-        (
-            Math.random() * .4
-        ) + "s";
-
-
-    fallingContainer.appendChild(
-        item
-    );
-
+    fallingContainer.appendChild(item);
 
     setTimeout(() => {
-
         item.remove();
-
     }, 9000);
-
 }
 
 
-/* Start a few immediately */
-
-for (
-    let i = 0;
-    i < 5;
-    i++
-) {
+for (let i = 0; i < 5; i++) {
 
     setTimeout(
         createFallingDecoration,
@@ -180,9 +135,6 @@ for (
     );
 
 }
-
-
-/* Keep falling */
 
 setInterval(
     createFallingDecoration,
@@ -204,9 +156,7 @@ if (readyButton) {
 
     setTimeout(() => {
 
-        readyButton.classList.add(
-            "show"
-        );
+        readyButton.classList.add("show");
 
     }, 3200);
 
@@ -215,21 +165,15 @@ if (readyButton) {
         "click",
         async () => {
 
-            if (
-                readyButton.disabled
-            ) {
+            if (readyButton.disabled)
                 return;
-            }
-
 
             readyButton.disabled = true;
-
 
             await startCountdown();
 
         }
     );
-
 }
 
 
@@ -247,47 +191,32 @@ async function startCountdown() {
 
     showPage(1);
 
-
     const numbers = [
         "3",
         "2",
         "1"
     ];
 
-
-    for (
-        const number of numbers
-    ) {
-
-        if (!countdownNumber) {
-            break;
-        }
-
+    for (const number of numbers) {
 
         countdownNumber.textContent =
             number;
-
 
         countdownNumber.classList.remove(
             "count-pop"
         );
 
-
         void countdownNumber.offsetWidth;
-
 
         countdownNumber.classList.add(
             "count-pop"
         );
 
-
         await wait(1000);
 
     }
 
-
     await birthdayReveal();
-
 }
 
 
@@ -301,65 +230,46 @@ function typeText(
     speed
 ) {
 
-    return new Promise(
-        resolve => {
+    return new Promise(resolve => {
 
-            if (!element) {
-
-                resolve();
-
-                return;
-
-            }
-
-
-            let index = 0;
-
-
-            element.textContent =
-                "";
-
-
-            element.classList.add(
-                "typing"
-            );
-
-
-            const interval =
-                setInterval(() => {
-
-
-                    element.textContent +=
-                        text[index];
-
-
-                    index++;
-
-
-                    if (
-                        index >=
-                        text.length
-                    ) {
-
-                        clearInterval(
-                            interval
-                        );
-
-
-                        element.classList.remove(
-                            "typing"
-                        );
-
-
-                        resolve();
-
-                    }
-
-                }, speed);
-
+        if (!element) {
+            resolve();
+            return;
         }
-    );
 
+        let index = 0;
+
+        element.textContent = "";
+
+        element.classList.add("typing");
+
+        const interval =
+            setInterval(() => {
+
+                element.textContent +=
+                    text[index];
+
+                index++;
+
+                if (
+                    index >= text.length
+                ) {
+
+                    clearInterval(
+                        interval
+                    );
+
+                    element.classList.remove(
+                        "typing"
+                    );
+
+                    resolve();
+
+                }
+
+            }, speed);
+
+    });
 }
 
 
@@ -377,24 +287,20 @@ async function birthdayReveal() {
             "birthdayCard"
         );
 
-
     const happy =
         document.getElementById(
             "happyText"
         );
-
 
     const birthday =
         document.getElementById(
             "birthdayText"
         );
 
-
     const name =
         document.getElementById(
             "nameText"
         );
-
 
     const nextButton =
         document.getElementById(
@@ -402,15 +308,22 @@ async function birthdayReveal() {
         );
 
 
+    /* Reset button */
+
+    if (nextButton) {
+
+        nextButton.classList.remove(
+            "show"
+        );
+
+    }
+
+
     /* Card */
 
     await wait(450);
 
-
-    card.classList.add(
-        "visible"
-    );
-
+    card.classList.add("visible");
 
     await wait(500);
 
@@ -423,7 +336,6 @@ async function birthdayReveal() {
         115
     );
 
-
     await wait(180);
 
 
@@ -434,7 +346,6 @@ async function birthdayReveal() {
         "Birthday",
         100
     );
-
 
     await wait(180);
 
@@ -447,114 +358,58 @@ async function birthdayReveal() {
         105
     );
 
-
-    /* Suspense */
-
     await wait(600);
 
 
-    /* Huge pop */
+    /* HUGE POP */
 
     createCelebration();
-
 
     card.classList.remove(
         "celebrate"
     );
 
-
     void card.offsetWidth;
-
 
     card.classList.add(
         "celebrate"
     );
-
 
     await wait(850);
 
 
     /* Photos */
 
-    const photo1 =
-        document.querySelector(
-            ".photo1"
-        );
+    const photos = [
+        document.querySelector(".photo1"),
+        document.querySelector(".photo2"),
+        document.querySelector(".photo3"),
+        document.querySelector(".photo4")
+    ];
 
+    for (const photo of photos) {
 
-    const photo2 =
-        document.querySelector(
-            ".photo2"
-        );
+        if (photo) {
 
+            photo.classList.add("show");
 
-    const photo3 =
-        document.querySelector(
-            ".photo3"
-        );
+            await wait(250);
 
-
-    const photo4 =
-        document.querySelector(
-            ".photo4"
-        );
-
-
-    if (photo1) {
-
-        photo1.classList.add(
-            "show"
-        );
+        }
 
     }
 
 
-    await wait(250);
-
-
-    if (photo2) {
-
-        photo2.classList.add(
-            "show"
-        );
-
-    }
-
-
-    await wait(250);
-
-
-    if (photo3) {
-
-        photo3.classList.add(
-            "show"
-        );
-
-    }
-
-
-    await wait(250);
-
-
-    if (photo4) {
-
-        photo4.classList.add(
-            "show"
-        );
-
-    }
-
-
-    /* Continue button */
+    /* =================================================
+       CONTINUE BUTTON
+    ================================================= */
 
     await wait(900);
 
 
     if (nextButton) {
 
-        nextButton.classList.add(
-            "show"
-        );
+        nextButton.classList.add("show");
 
     }
 
@@ -562,36 +417,29 @@ async function birthdayReveal() {
 
 
 /* =====================================================
-   CELEBRATION BURST
+   CELEBRATION
 ===================================================== */
 
 function createCelebration() {
 
-    const oldBurst =
+    const old =
         document.getElementById(
             "celebrationBurst"
         );
 
-
-    if (oldBurst) {
-
-        oldBurst.remove();
-
+    if (old) {
+        old.remove();
     }
 
 
     const burst =
-        document.createElement(
-            "div"
-        );
-
+        document.createElement("div");
 
     burst.id =
         "celebrationBurst";
 
 
     const pieces = [
-
         "🎉",
         "🎊",
         "✨",
@@ -612,7 +460,6 @@ function createCelebration() {
         "✦",
         "🎉",
         "🎊"
-
     ];
 
 
@@ -624,10 +471,8 @@ function createCelebration() {
                     "span"
                 );
 
-
             particle.className =
                 "burst";
-
 
             particle.textContent =
                 piece;
@@ -639,9 +484,7 @@ function createCelebration() {
                     pieces.length
                 ) *
                 Math.PI *
-                2
-                +
-                Math.random() * .45;
+                2;
 
 
             const distance =
@@ -649,25 +492,18 @@ function createCelebration() {
                 Math.random() * 240;
 
 
-            const x =
-                Math.cos(angle) *
-                distance;
-
-
-            const y =
-                Math.sin(angle) *
-                distance;
-
-
             particle.style.setProperty(
                 "--x",
-                x + "px"
+                Math.cos(angle) *
+                distance +
+                "px"
             );
-
 
             particle.style.setProperty(
                 "--y",
-                y + "px"
+                Math.sin(angle) *
+                distance +
+                "px"
             );
 
 
@@ -684,7 +520,6 @@ function createCelebration() {
             "page3"
         );
 
-
     if (page3) {
 
         page3.appendChild(
@@ -699,7 +534,6 @@ function createCelebration() {
         burst.remove();
 
     }, 1900);
-
 }
 
 
@@ -713,18 +547,39 @@ const birthdayNext =
     );
 
 
+const messageNext =
+    document.getElementById(
+        "messageNext"
+    );
+
+
 if (birthdayNext) {
 
     birthdayNext.addEventListener(
         "click",
-        () => {
+        async (event) => {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+
+            /* Move to Page 4 */
 
             showPage(3);
 
 
-            /*
-               Reset gaming photo
-            */
+            /* Reset Page 4 button */
+
+            if (messageNext) {
+
+                messageNext.classList.remove(
+                    "show"
+                );
+
+            }
+
+
+            /* Reset gaming photo */
 
             const gamePhoto =
                 document.querySelector(
@@ -741,9 +596,7 @@ if (birthdayNext) {
             }
 
 
-            /*
-               Photo appears after 1.8 sec
-            */
+            /* Gaming photo after 1.8 sec */
 
             setTimeout(() => {
 
@@ -752,7 +605,6 @@ if (birthdayNext) {
                 ) {
                     return;
                 }
-
 
                 if (gamePhoto) {
 
@@ -765,30 +617,7 @@ if (birthdayNext) {
             }, 1800);
 
 
-            /*
-               Hide Last thing button
-               initially
-            */
-
-            const messageNext =
-                document.getElementById(
-                    "messageNext"
-                );
-
-
-            if (messageNext) {
-
-                messageNext.classList.remove(
-                    "show"
-                );
-
-            }
-
-
-            /*
-               Let her read everything
-               for 10 seconds
-            */
+            /* Last thing after 10 sec */
 
             setTimeout(() => {
 
@@ -807,7 +636,7 @@ if (birthdayNext) {
 
                 }
 
-            }, 5000);
+            }, 10000);
 
         }
     );
@@ -824,21 +653,18 @@ const messages =
         ".message"
     );
 
-
 const messageDots =
     document.querySelectorAll(
         ".message-dot"
     );
-
 
 let messageIndex = 0;
 
 
 function nextMessage() {
 
-    if (!messages.length) {
+    if (!messages.length)
         return;
-    }
 
 
     messages[
@@ -906,17 +732,14 @@ setInterval(
    PAGE 4 → PAGE 5
 ===================================================== */
 
-const messageNext =
-    document.getElementById(
-        "messageNext"
-    );
-
-
 if (messageNext) {
 
     messageNext.addEventListener(
         "click",
-        () => {
+        (event) => {
+
+            event.preventDefault();
+            event.stopPropagation();
 
             showPage(4);
 
