@@ -2204,3 +2204,165 @@ body {
     }
 
 }
+
+/* =====================================================
+   FINAL BUTTON FIX
+===================================================== */
+
+/* ---------------- PAGE 3 ---------------- */
+
+#birthdayNext {
+    position: absolute;
+
+    left: 50%;
+    bottom: 24px;
+
+    min-width: 155px;
+    padding: 14px 30px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    border: none;
+    border-radius: 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7137d4,
+            #5420a9
+        );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 28px
+        rgba(80,40,160,.3);
+
+    transition:
+        opacity .6s ease,
+        visibility .6s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+#birthdayNext.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%);
+}
+
+#birthdayNext:hover {
+    transform:
+        translateX(-50%)
+        translateY(-3px)
+        scale(1.04);
+}
+
+
+/* ---------------- PAGE 4 ---------------- */
+
+#messageNext {
+    position: absolute;
+
+    left: 50%;
+    bottom: 24px;
+
+    min-width: 150px;
+    padding: 14px 28px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    border: none;
+    border-radius: 40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7137d4,
+            #5420a9
+        );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 28px
+        rgba(80,40,160,.3);
+
+    transition:
+        opacity .6s ease,
+        visibility .6s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+#messageNext.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%);
+}
+
+#messageNext:hover {
+    transform:
+        translateX(-50%)
+        translateY(-3px)
+        scale(1.04);
+}
+
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 700px) {
+
+    #birthdayNext {
+        bottom: 14px;
+
+        min-width: 135px;
+
+        padding:
+            12px 22px;
+
+        font-size: 13px;
+    }
+
+    #messageNext {
+        bottom: 12px;
+
+        min-width: 135px;
+
+        padding:
+            12px 22px;
+
+        font-size: 13px;
+    }
+
+}
